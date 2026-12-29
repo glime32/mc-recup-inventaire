@@ -22,6 +22,8 @@ When a server shuts down, you can grab its world from the host's `.tar.gz` backu
 
 ## Use it
 
+**Download:** [latest release](https://github.com/glime32/mc-recup-inventaire/releases/latest), ready to use.
+
 ```bash
 pip install nbtlib
 curl -O https://raw.githubusercontent.com/glime32/mc-recup-inventaire/main/recup_inventaire.py

@@ -24,5 +24,5 @@ package() {
 }
 
 sha512sums="
-@SHA512@  mc-recup-inventaire-1.1.0.tar.gz
+461d1b50997dbe157b7725850e005819a03e070e2117eef75a515c47c0bb58c74120a891fabc315d232a2a5fcc6b334b1f99400642f157a23573a6b2a8f0f864  mc-recup-inventaire-1.1.0.tar.gz
 "

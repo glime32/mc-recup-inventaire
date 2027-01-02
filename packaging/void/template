@@ -10,7 +10,7 @@ maintainer="glime32 <205535516+glime32@users.noreply.github.com>"
 license="MIT"
 homepage="https://github.com/glime32/mc-recup-inventaire"
 distfiles="${homepage}/releases/download/v${version}/${pkgname}-${version}.tar.gz"
-checksum=@SHA256@
+checksum=131a41fa9c7f9bbc54f933372c7e4e6f299853e22764346b7377b63354195760
 
 do_check() {
 	python3 tests.py

@@ -7,7 +7,7 @@ python3Packages.buildPythonApplication rec {
 
   src = fetchurl {
     url = "https://github.com/glime32/mc-recup-inventaire/releases/download/v${version}/mc-recup-inventaire-${version}.tar.gz";
-    sha256 = "@SHA256@";
+    sha256 = "131a41fa9c7f9bbc54f933372c7e4e6f299853e22764346b7377b63354195760";
   };
 
   build-system = [ python3Packages.setuptools ];

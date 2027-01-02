@@ -9,7 +9,7 @@ license=('MIT')
 depends=('python')
 makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
 source=("$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz")
-sha256sums=('@SHA256@')
+sha256sums=('131a41fa9c7f9bbc54f933372c7e4e6f299853e22764346b7377b63354195760')
 
 build() {
   cd "$pkgname-$pkgver"

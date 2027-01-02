@@ -1,0 +1,15 @@
+Source: mc-recup-inventaire
+Section: games
+Priority: optional
+Maintainer: glime32 <205535516+glime32@users.noreply.github.com>
+Build-Depends: debhelper-compat (= 13), dh-python, pybuild-plugin-pyproject, python3-all, python3-setuptools
+Standards-Version: 4.7.0
+Homepage: https://github.com/glime32/mc-recup-inventaire
+Rules-Requires-Root: no
+
+Package: mc-recup-inventaire
+Architecture: all
+Depends: ${python3:Depends}, ${misc:Depends}
+Description: get your inventory back from a Minecraft server backup
+ Finds your player files in a server backup and puts them back into a
+ singleplayer copy of the world.

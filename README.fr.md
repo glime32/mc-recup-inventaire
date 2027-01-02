@@ -22,11 +22,19 @@ Tu réapparais à l'endroit où tu étais quand le serveur a fermé, avec ton st
 
 ## Utilisation
 
-**Télécharger :** [dernière version](https://github.com/glime32/mc-recup-inventaire/releases/latest), prêt à servir.
+**Télécharger :** [dernière version](https://github.com/glime32/mc-recup-inventaire/releases/latest). Il faut seulement Python 3.9 ou plus.
+
+Windows : décompresser `mc-recup-inventaire-…-windows-x86_64.zip` (Python compris) puis lancer :
+
+```bat
+mc-recup-inventaire.exe --archive sauvegarde.tar.gz --monde-nom survie --pseudo Steve
+```
+
+Linux et macOS :
 
 ```bash
-pip install nbtlib
-python recup_inventaire.py --archive sauvegarde.tar.gz --monde-nom survie --pseudo Steve
+curl -O https://raw.githubusercontent.com/glime32/mc-recup-inventaire/main/recup_inventaire.py
+python3 recup_inventaire.py --archive sauvegarde.tar.gz --monde-nom survie --pseudo Steve
 ```
 
 | Option | |

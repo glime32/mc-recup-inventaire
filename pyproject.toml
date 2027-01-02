@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mc-recup-inventaire"
+version = "1.1.0"
+description = "Get your inventory back from a Minecraft server backup"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "glime32" }]
+keywords = ["minecraft", "nbt", "inventory", "backup"]
+classifiers = [
+    "Environment :: Console",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Games/Entertainment",
+]
+
+[project.urls]
+Homepage = "https://github.com/glime32/mc-recup-inventaire"
+
+[project.scripts]
+mc-recup-inventaire = "recup_inventaire:main"
+
+[tool.setuptools]
+py-modules = ["recup_inventaire"]

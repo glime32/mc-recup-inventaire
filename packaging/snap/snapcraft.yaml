@@ -1,0 +1,22 @@
+name: mc-recup-inventaire
+base: core24
+version: "1.1.0"
+summary: Get your inventory back from a Minecraft server backup
+description: |
+  Finds your player files in a server backup and puts them back into a
+  singleplayer copy of the world.
+grade: stable
+confinement: strict
+license: MIT
+source-code: https://github.com/glime32/mc-recup-inventaire
+
+apps:
+  mc-recup-inventaire:
+    command: bin/mc-recup-inventaire
+    plugs: [home, removable-media, network]
+
+parts:
+  mc-recup-inventaire:
+    plugin: python
+    source: https://github.com/glime32/mc-recup-inventaire.git
+    source-tag: v1.1.0

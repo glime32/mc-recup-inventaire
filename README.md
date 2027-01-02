@@ -22,12 +22,19 @@ When a server shuts down, you can grab its world from the host's `.tar.gz` backu
 
 ## Use it
 
-**Download:** [latest release](https://github.com/glime32/mc-recup-inventaire/releases/latest), ready to use.
+**Download:** [latest release](https://github.com/glime32/mc-recup-inventaire/releases/latest). Only Python 3.9 or newer is needed.
+
+Windows: unzip `mc-recup-inventaire-…-windows-x86_64.zip` (Python included) and run:
+
+```bat
+mc-recup-inventaire.exe --archive backup.tar.gz --monde-nom world --pseudo YourName
+```
+
+Linux and macOS:
 
 ```bash
-pip install nbtlib
 curl -O https://raw.githubusercontent.com/glime32/mc-recup-inventaire/main/recup_inventaire.py
-python recup_inventaire.py --archive backup.tar.gz --monde-nom world --pseudo YourName
+python3 recup_inventaire.py --archive backup.tar.gz --monde-nom world --pseudo YourName
 ```
 
 | Option | |

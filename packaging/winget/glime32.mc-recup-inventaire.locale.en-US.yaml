@@ -1,0 +1,14 @@
+PackageIdentifier: glime32.mc-recup-inventaire
+PackageVersion: 1.1.0
+PackageLocale: en-US
+Publisher: glime32
+PackageName: mc-recup-inventaire
+PackageUrl: https://github.com/glime32/mc-recup-inventaire
+License: MIT
+LicenseUrl: https://github.com/glime32/mc-recup-inventaire/blob/main/LICENSE
+ShortDescription: Get your inventory back from a Minecraft server backup
+Tags:
+  - minecraft
+  - backup
+ManifestType: defaultLocale
+ManifestVersion: 1.10.0

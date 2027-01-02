@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>mc-recup-inventaire</id>
+    <version>1.1.0</version>
+    <title>mc-recup-inventaire</title>
+    <authors>glime32</authors>
+    <owners>glime32</owners>
+    <projectUrl>https://github.com/glime32/mc-recup-inventaire</projectUrl>
+    <projectSourceUrl>https://github.com/glime32/mc-recup-inventaire</projectSourceUrl>
+    <licenseUrl>https://github.com/glime32/mc-recup-inventaire/blob/main/LICENSE</licenseUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <summary>Get your inventory back from a Minecraft server backup</summary>
+    <description>Finds your player files in a server backup and puts them back into a singleplayer copy of the world.</description>
+    <tags>minecraft backup cli</tags>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools" />
+  </files>
+</package>

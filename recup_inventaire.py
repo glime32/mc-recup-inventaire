@@ -4,7 +4,6 @@ stats, progrès) depuis la sauvegarde .tar.gz d'un serveur (Paper, Purpur...)
 et le remet dans une copie solo du monde.
 
 Exemple :
-    pip install nbtlib
     python recup_inventaire.py --archive sauvegarde.tar.gz --monde-nom survie \
         --pseudo Steve
 
@@ -12,22 +11,21 @@ Utile quand on récupère le monde d'un serveur fermé : en solo le jeu crée
 un joueur vide dans level.dat et ignore le fichier playerdata du serveur.
 """
 import argparse
+import gzip
 import hashlib
 import json
 import os
 import shutil
+import struct
 import sys
 import tarfile
-import tempfile
 import urllib.request
 import uuid
 from datetime import datetime
 from pathlib import Path
 
-try:
-    import nbtlib
-except ImportError:
-    sys.exit("Il manque nbtlib :  pip install nbtlib")
+NOMBRES = {1: ">b", 2: ">h", 3: ">i", 4: ">q", 5: ">f", 6: ">d"}
+TABLEAUX = {7: 1, 11: 4, 12: 8}
 
 
 def uuid_hors_ligne(pseudo):
@@ -47,11 +45,64 @@ def uuid_mojang(pseudo):
         return None
 
 
-def racine(fichier_nbt):
-    # nbtlib 1.x met tout sous la clé "", pas la 2.x
-    if set(fichier_nbt.keys()) == {""}:
-        return fichier_nbt[""]
-    return fichier_nbt
+def texte(d, i):
+    fin = i + 2 + struct.unpack_from(">H", d, i)[0]
+    return d[i + 2:fin].decode("utf-8", "replace"), fin
+
+
+def valeur(d, i, genre):
+    """Lit une valeur NBT, renvoie (valeur, position suivante)."""
+    if genre in NOMBRES:
+        return struct.unpack_from(NOMBRES[genre], d, i)[0], i + struct.calcsize(NOMBRES[genre])
+    if genre == 8:
+        return texte(d, i)
+    if genre in TABLEAUX:
+        return None, i + 4 + TABLEAUX[genre] * struct.unpack_from(">i", d, i)[0]
+    if genre == 9:
+        sous_genre, n = struct.unpack_from(">Bi", d, i)
+        i += 5
+        liste = []
+        for _ in range(n):
+            v, i = valeur(d, i, sous_genre)
+            liste.append(v)
+        return liste, i
+    if genre == 10:
+        contenu = {}
+        for nom, _, v, i_fin in entrees(d, i):
+            contenu[nom] = v
+            i = i_fin
+        return contenu, i + 1
+    raise ValueError(f"type NBT inconnu : {genre}")
+
+
+def entrees(d, i):
+    """Les entrées d'un compound : (nom, début, valeur, fin)."""
+    while d[i]:
+        debut, genre = i, d[i]
+        nom, i = texte(d, i + 1)
+        v, i = valeur(d, i, genre)
+        yield nom, debut, v, i
+
+
+def lire_nbt(contenu):
+    """Contenu décompressé d'un fichier .dat et position du début de sa racine."""
+    d = gzip.decompress(contenu) if contenu[:2] == b"\x1f\x8b" else contenu
+    if d[:1] != b"\x0a":
+        raise ValueError("pas un fichier NBT")
+    return d, texte(d, 1)[1]
+
+
+def retirer_joueur(chemin):
+    """Enlève Data.Player de level.dat sans toucher au reste du fichier."""
+    d, racine = lire_nbt(chemin.read_bytes())
+    for nom, debut, _, _ in entrees(d, racine):
+        if nom != "Data":
+            continue
+        for sous_nom, a, _, b in entrees(d, texte(d, debut + 1)[1]):
+            if sous_nom == "Player":
+                chemin.write_bytes(gzip.compress(d[:a] + d[b:]))
+                return True
+    return False
 
 
 def trouver_monde(nom, chemin):
@@ -89,7 +140,7 @@ def lire_archive(archive, nom_monde, uuids, uuid_cible):
             if not membre.isfile():
                 continue
             parties = [p for p in membre.name.replace("\\", "/").split("/") if p not in ("", ".")]
-            if nom_monde not in parties:
+            if ".." in parties or nom_monde not in parties:
                 continue
             relatif = parties[parties.index(nom_monde) + 1:]
             if not relatif:
@@ -109,11 +160,8 @@ def lire_archive(archive, nom_monde, uuids, uuid_cible):
 
 def resume_joueur(contenu):
     """Affiche le contenu du fichier joueur, renvoie le nombre d'objets (ou None)."""
-    tmp = tempfile.NamedTemporaryFile(delete=False, suffix=".dat")
     try:
-        tmp.write(contenu)
-        tmp.close()
-        joueur = racine(nbtlib.load(tmp.name))
+        joueur = valeur(*lire_nbt(contenu), 10)[0]
         inventaire = joueur.get("Inventory", [])
         equipement = joueur.get("equipment", {})
         ender = joueur.get("EnderItems", [])
@@ -127,9 +175,6 @@ def resume_joueur(contenu):
     except Exception as e:
         print(f"    (illisible : {e})")
         return None
-    finally:
-        tmp.close()
-        os.unlink(tmp.name)
 
 
 def main():
@@ -191,11 +236,7 @@ def main():
         print(f"Restauré : {relatif}")
 
     # en solo, le joueur de level.dat passe avant playerdata : on l'enlève
-    level = nbtlib.load(monde / "level.dat")
-    data = racine(level)["Data"]
-    if "Player" in data:
-        del data["Player"]
-        level.save()
+    if retirer_joueur(monde / "level.dat"):
         print("Joueur vide retiré de level.dat.")
 
     print("\nFini, tu peux relancer le monde.")

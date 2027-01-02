@@ -1,0 +1,13 @@
+{
+    "version": "1.1.0",
+    "description": "Get your inventory back from a Minecraft server backup",
+    "homepage": "https://github.com/glime32/mc-recup-inventaire",
+    "license": "MIT",
+    "url": "https://github.com/glime32/mc-recup-inventaire/releases/download/v1.1.0/mc-recup-inventaire-1.1.0-windows-x86_64.zip",
+    "hash": "@WIN_SHA256@",
+    "bin": "mc-recup-inventaire.exe",
+    "checkver": "github",
+    "autoupdate": {
+        "url": "https://github.com/glime32/mc-recup-inventaire/releases/download/v$version/mc-recup-inventaire-$version-windows-x86_64.zip"
+    }
+}
